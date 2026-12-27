@@ -68,14 +68,16 @@ export function PacketTable() {
   };
 
   return (
-    <div className="flex-1 overflow-auto bg-slate-950">
-      <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/80 sticky top-0 z-10 flex justify-between items-center">
+    <div className="flex-1 min-h-0 flex flex-col bg-slate-950">
+      <div className="px-4 py-2 border-b border-slate-800 bg-slate-900/80 shrink-0 flex justify-between items-center">
         <span className="text-xs font-medium text-slate-400">
           Showing {filteredPackets.length} of {packets.length} packets
         </span>
       </div>
+      {/* Table brings its own scroll container. The sticky header has to stick to that one. */}
+      <div className="flex-1 min-h-0 [&>[data-slot=table-container]]:h-full [&>[data-slot=table-container]]:overflow-auto">
       <Table>
-        <TableHeader className="bg-slate-950 sticky top-[37px] z-10 shadow-sm border-b border-slate-800">
+        <TableHeader className="bg-slate-950 sticky top-0 z-10 shadow-sm border-b border-slate-800">
           <TableRow className="border-none hover:bg-transparent">
             <TableHead className="w-[60px] text-xs h-8">No.</TableHead>
             <TableHead className="w-[140px] text-xs h-8">Time</TableHead>
@@ -126,6 +128,7 @@ export function PacketTable() {
           })}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { FlowGraph } from '@/components/analyzer/flow-graph';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Upload, Settings, Search } from 'lucide-react';
+import { Upload, Search } from 'lucide-react';
 import { SecurityHints } from '@/components/analyzer/security-hints';
 
 export default function AnalyzerPage() {
@@ -75,9 +75,6 @@ export default function AnalyzerPage() {
               onChange={(e) => setFilterQuery(e.target.value)}
             />
           </div>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400">
-            <Settings className="w-4 h-4" />
-          </Button>
         </div>
       </header>
 
