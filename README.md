@@ -51,11 +51,6 @@ time,src,dst,proto,len,info,sport,dport
 
 **JSON** must be a list of packets in the format of `Packet` in `src/lib/types.ts`.
 
-## Known issues
-
-- The table header covers the first packet. The screenshot shows this: packet 1 is hidden.
-- The settings button does nothing yet.
-
 ## Built with
 
 Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, Zustand, Recharts, Papa Parse
